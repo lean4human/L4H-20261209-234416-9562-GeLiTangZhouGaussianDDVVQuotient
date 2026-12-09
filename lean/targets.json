@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234416-9562-GeLiTangZhouGaussianDDVVQuotient",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For the independent Gaussian samples below, define the DDVV quotient by\n$$\nQ(B_1,\\ldots,B_m)=\\frac{\\sum_{r,s=1}^m\\|[B_r,B_s]\\|_F^2}{\\left(\\sum_{r=1}^m\\|B_r\\|_F^2\\right)^2}.\n$$\nThe sum is over ordered pairs and $[A,B]=AB-BA$. Set $Q=0$ at the all-zero family. For each $\\beta\\in\\{1,2,4\\}$, put $d_\\beta=n+\\beta\\binom{n}{2}$. Does the expected quotient satisfy the following identity for every matrix order $n\\ge 1$, sample count $m\\ge 1$ and common scale $\\sigma>0$?\n$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$\nFor the same quaternionic samples, let $\\Psi$ denote the standard complex representation. With the ordinary complex Frobenius norm on its $2n\\times 2n$ matrices, does the expected quotient satisfy the following identity?\n$$\n\\mathbb{E}\\!\\left[Q(\\Psi(B_1),\\ldots,\\Psi(B_m))\\right]=\\frac{2n(m-1)(d_4-1)}{d_4(md_4+2)}.\n$$",
+          "title": "The expected DDVV quotient for independent Gaussian ensembles (Ge–Li–Tang–Zhou, Question 4.1)",
+          "value": "The expectation measures average commutator energy after normalization by the squared total Frobenius energy. The model compares the dependence on sample count and matrix size in each ensemble, including the effect of the norm convention for GSE."
+        },
+        "zh": {
+          "statement": "对下述独立高斯样本，定义 DDVV 商\n$$\nQ(B_1,\\ldots,B_m)=\\frac{\\sum_{r,s=1}^m\\|[B_r,B_s]\\|_F^2}{\\left(\\sum_{r=1}^m\\|B_r\\|_F^2\\right)^2}.\n$$\n分子对有序对求和，且 $[A,B]=AB-BA$。全零矩阵组的商约定为 $0$。对每个 $\\beta\\in\\{1,2,4\\}$，设 $d_\\beta=n+\\beta\\binom{n}{2}$。对任意矩阵阶数 $n\\ge 1$、样本数 $m\\ge 1$ 和共同尺度 $\\sigma>0$，该商的期望是否满足下式？\n$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$\n对同一组四元数样本，设 $\\Psi$ 为标准复表示。其 $2n\\times 2n$ 矩阵使用通常的复 Frobenius 范数时，该商的期望是否满足下式？\n$$\n\\mathbb{E}\\!\\left[Q(\\Psi(B_1),\\ldots,\\Psi(B_m))\\right]=\\frac{2n(m-1)(d_4-1)}{d_4(md_4+2)}.\n$$",
+          "title": "独立高斯系综的 DDVV 商的期望（Ge–Li–Tang–Zhou，问题 4.1）",
+          "value": "该期望刻画以矩阵组总 Frobenius 能量的平方归一化后的平均交换子能量。该模型可比较不同系综中样本数、矩阵阶数及 GSE 的范数约定对期望的影响。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianquan Ge",
+          "Fagui Li",
+          "Zizhou Tang",
+          "Yi Zhou"
+        ],
+        "locator": "§4.1, Question 4.1, p. 15, first sentence and displayed quotient. The sampling law here specializes that question to independent equal-scale Gaussian ensembles.",
+        "path": "README.md",
+        "prior_credit": "Ge, Li, Tang and Zhou pose the quotient question in §4.1 of their survey. They give the commutator and Frobenius conventions in §1 and the quaternionic complex representation in §3.2.",
+        "revision": "415bdc421ea3756a1e56b4d308931c2adee27bc5",
+        "sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148"
+      },
+      "state": "preparing",
+      "target_digest": "b501dfe9755c651b7fb8a7235df836d06e4ed6de015351bad804f402e3788b78"
+    }
+  }
 }
