@@ -24,6 +24,30 @@
           "value": "该期望刻画以矩阵组总 Frobenius 能量的平方归一化后的平均交换子能量。该模型可比较不同系综中样本数、矩阵阶数及 GSE 的范数约定对期望的影响。"
         }
       },
+      "review": {
+        "boundary_cases": "A single sample gives zero commutator energy. At matrix order one every self-adjoint sample is a real scalar, and its representation is a scalar multiple of the identity. The factors m−1 and dβ−1 account for these cases. Lean real division gives zero for the all-zero family.",
+        "correspondence": {
+          "conclusion": "The Lean proposition conjoins the three raw identities with β equal to 1, 2 and 4 and the represented GSE identity with d₄ unchanged and numerator coefficient 2n. Each asserts an equality of real expectations.",
+          "correspondence": "The frozen integrals use one joint standard Gaussian, scale its coordinates by σ, assemble matrices and integrate the ordered Frobenius quotient. The represented integral applies the standard complex matrix representation to those same quaternionic samples.",
+          "definitions": "Equation (1.1) on page 2 fixes AB−BA and the raw Frobenius norm. The quotient retains ordered pairs and the squared total energy. Section 3.2 on page 11 identifies the quaternionic complex representation and its squared-norm factor.",
+          "hypotheses": "For every positive natural n and m and positive real σ, the joint coordinates are centered Gaussian with common variance σ² and are independent across all basis and sample indices. Diagonal and strict upper-triangular Frobenius-orthonormal units span the full self-adjoint space.",
+          "reviewer": "site-review-2AzwJqgmt_Qf4FadfE4dD-S-9bGJ36zooQDIi7Stlfc",
+          "scope": "The survey supplies the quotient question and matrix conventions. The archive specifies the sampling model, totalization and closed forms. The separately phrased matrix-valued expectation in Question 4.1 and scalar statistics for other laws are distinct questions.",
+          "source_statement": "Question 4.1 on page 15 of arXiv:2402.01085v1 first asks about the displayed quotient. The registered question fixes its expectation under an independent equal-scale Gaussian law."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite matrices, Frobenius norms, orthonormal scalar bases, quaternions and standard Gaussian integration. TrureTuring is the separately pinned source of the four matching proof declarations.",
+        "domains": "The matrix entries are real, complex or quaternionic with the standard involution. Coordinate indices are Fin m times one real coordinate per diagonal and β per strict upper position. The represented matrix indices are Fin 2 × Fin n over ℂ.",
+        "evidence": {
+          "audit_sha256": "fe1b4880c58909ad915b1d8c6dadc5e395fe7aae77be9f44bf9d8ef12c760215",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f93cdef72b0739a65cfbe3b3e5f7ed8408aba370be42a5832cff3f39df797d6e"
+        },
+        "nonvacuity": "Positive n and m give dβ ≥ n ≥ 1 and a nonempty coordinate space. Any σ > 0 gives a nondegenerate Gaussian there. For n=m=2 and σ=1 the hypothesis is inhabited and the closed forms have a positive numerator and denominator.",
+        "preparer": "site-publication-415bdc421ea3756a1e56b4d308931c2adee27bc5",
+        "reviewer": "site-review-2AzwJqgmt_Qf4FadfE4dD-S-9bGJ36zooQDIi7Stlfc",
+        "source_sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148",
+        "target_digest": "b501dfe9755c651b7fb8a7235df836d06e4ed6de015351bad804f402e3788b78"
+      },
       "source": {
         "authors": [
           "Jianquan Ge",
@@ -37,7 +61,7 @@
         "revision": "415bdc421ea3756a1e56b4d308931c2adee27bc5",
         "sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b501dfe9755c651b7fb8a7235df836d06e4ed6de015351bad804f402e3788b78"
     }
   }
