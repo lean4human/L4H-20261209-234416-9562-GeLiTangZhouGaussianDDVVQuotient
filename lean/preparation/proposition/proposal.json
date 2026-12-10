@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For the independent Gaussian samples below, define the DDVV quotient by\n$$\nQ(B_1,\\ldots,B_m)=\\frac{\\sum_{r,s=1}^m\\|[B_r,B_s]\\|_F^2}{\\left(\\sum_{r=1}^m\\|B_r\\|_F^2\\right)^2}.\n$$\nThe sum is over ordered pairs and $[A,B]=AB-BA$. Set $Q=0$ at the all-zero family.",
+      "id": "ordered-frobenius-quotient",
+      "lean_fragment": "private noncomputable def ddvvGaussianQuotient {α ρ A : Type*}\n    [Fintype α] [Fintype ρ] [NormedDivisionRing A] (B : ρ → Matrix α α A) : ℝ :=\n  (∑ r, ∑ s, ‖B r * B s - B s * B r‖^2) / (∑ r, ‖B r‖^2)^2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The scalar algebra $\\mathbb{F}$ is $\\mathbb{R}$, $\\mathbb{C}$ or $\\mathbb{H}$ for the Gaussian orthogonal ensemble (GOE), Gaussian unitary ensemble (GUE) or Gaussian symplectic ensemble (GSE), respectively. The corresponding $\\beta$ is the real dimension of $\\mathbb{F}$. Draw $B_1,\\ldots,B_m$ independently from the centered Gaussian law on the full real vector space of self-adjoint $n\\times n$ matrices over $\\mathbb{F}$. The covariance is $\\sigma^2 I$ in an orthonormal basis for the real Frobenius inner product. Thus all real orthonormal coordinates are independent $N(0,\\sigma^2)$ variables. The squared Frobenius norm is $\\|A\\|_F^2=\\sum_{i,j}|A_{ij}|^2$ over each scalar algebra.",
+      "id": "self-adjoint-gaussian-samples",
+      "lean_fragment": "private abbrev DDVVUpperPair (α : Type*) [LinearOrder α] := {p : α × α // p.1 < p.2}\n\nprivate abbrev DDVVCoordinate (α κ : Type*) [LinearOrder α] := α ⊕ (DDVVUpperPair α × κ)\n\nprivate noncomputable def ddvvOffDiagonalUnit {α A : Type*} [DecidableEq α]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (i j : α) (q : A) : Matrix α α A :=\n  (Real.sqrt 2)⁻¹ • (Matrix.single i j q + Matrix.single j i (star q))\n\nprivate noncomputable def ddvvCoordinateUnit {α κ A : Type*} [LinearOrder α]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (q : κ → A) : DDVVCoordinate α κ → Matrix α α A\n  | .inl i => Matrix.single i i 1\n  | .inr (e, k) => ddvvOffDiagonalUnit e.val.1 e.val.2 (q k)\n\n/-- One self-adjoint matrix from the joint orthonormal coordinates of the sample. -/\nprivate noncomputable def ddvvGaussianSample {α ρ κ A : Type*}\n    [Fintype α] [LinearOrder α] [Fintype κ]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (q : κ → A) (z : EuclideanSpace ℝ (ρ × DDVVCoordinate α κ)) (r : ρ) :\n    Matrix α α A :=\n  ∑ a, z (r, a) • ddvvCoordinateUnit q a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\beta\\in\\{1,2,4\\}$, put $d_\\beta=n+\\beta\\binom{n}{2}$. Does the expected quotient satisfy the following identity for every matrix order $n\\ge 1$, sample count $m\\ge 1$ and common scale $\\sigma>0$?",
+      "id": "positive-ensemble-parameters",
+      "lean_fragment": "  ∀ (n m : ℕ) [NeZero n] [NeZero m] (σ : ℝ), 0 < σ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$",
+      "id": "goe-expectation",
+      "lean_fragment": "    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 1)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvRealBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + n.choose 2\n       (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$",
+      "id": "gue-expectation",
+      "lean_fragment": "    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 2)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvComplexBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + 2 * n.choose 2\n       2 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$",
+      "id": "gse-quaternionic-expectation",
+      "lean_fragment": "    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 4)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvQuaternionBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + 4 * n.choose 2\n       4 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For complex matrices $X,Y$, the second identity uses the following representation, with bars denoting entrywise complex conjugation.\n$$\n\\Psi(X+Y\\mathbf{j})=\\begin{pmatrix}X&Y\\\\-\\overline{Y}&\\overline{X}\\end{pmatrix}.\n$$",
+      "id": "gse-complex-representation",
+      "lean_fragment": "private def ddvvScalarBlock (q : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩;\n     ⟨-q.imJ, q.imK⟩, ⟨q.re, -q.imI⟩]\n\nprivate def ddvvComplexRepresentation {α : Type*} (M : Matrix α α ℍ[ℝ]) :\n    Matrix (Fin 2 × α) (Fin 2 × α) ℂ :=\n  Matrix.of (fun i j => ddvvScalarBlock (M i.2 j.2) i.1 j.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the same quaternionic samples, let $\\Psi$ denote the standard complex representation. With the ordinary complex Frobenius norm on its $2n\\times 2n$ matrices, does the expected quotient satisfy the following identity?\n$$\n\\mathbb{E}\\!\\left[Q(\\Psi(B_1),\\ldots,\\Psi(B_m))\\right]=\\frac{2n(m-1)(d_4-1)}{d_4(md_4+2)}.\n$$",
+      "id": "gse-complex-expectation",
+      "lean_fragment": "    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 4)),\n        ddvvGaussianQuotient (fun r =>\n          ddvvComplexRepresentation (ddvvGaussianSample ddvvQuaternionBasis (σ • z) r))\n          ∂(stdGaussian _)) =\n      (let d : ℝ := n + 4 * n.choose 2\n       2 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-415bdc421ea3756a1e56b4d308931c2adee27bc5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for the exact mean for independent centered Frobenius-isotropic Gaussian samples of common positive scale in GOE, GUE and quaternionic GSE. It also specifies the mean for the same GSE samples in their standard complex representation with the ordinary complex Frobenius norm.",
+      "credit": "Jianquan Ge, Fagui Li, Zizhou Tang and Yi Zhou pose the scalar quotient question in the first sentence and display of Question 4.1, page 15 of arXiv:2402.01085v1. Sections 1 and 3.2 give the norm conventions and complex representation. The fixed TrureTuring declarations evaluate the Gaussian specialization.",
+      "motivation": "Question 4.1 asks about the DDVV quotient that normalizes the squared commutator energy of a family by its squared total Frobenius energy. Its Gaussian mean measures how that normalized energy depends on matrix order, sample count and the ensemble.",
+      "statement": "For the independent Gaussian samples below, define the DDVV quotient by\n$$\nQ(B_1,\\ldots,B_m)=\\frac{\\sum_{r,s=1}^m\\|[B_r,B_s]\\|_F^2}{\\left(\\sum_{r=1}^m\\|B_r\\|_F^2\\right)^2}.\n$$\nThe sum is over ordered pairs and $[A,B]=AB-BA$. Set $Q=0$ at the all-zero family. For each $\\beta\\in\\{1,2,4\\}$, put $d_\\beta=n+\\beta\\binom{n}{2}$. Does the expected quotient satisfy the following identity for every matrix order $n\\ge 1$, sample count $m\\ge 1$ and common scale $\\sigma>0$?\n$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$\nFor the same quaternionic samples, let $\\Psi$ denote the standard complex representation. With the ordinary complex Frobenius norm on its $2n\\times 2n$ matrices, does the expected quotient satisfy the following identity?\n$$\n\\mathbb{E}\\!\\left[Q(\\Psi(B_1),\\ldots,\\Psi(B_m))\\right]=\\frac{2n(m-1)(d_4-1)}{d_4(md_4+2)}.\n$$",
+      "title": "The expected DDVV quotient for independent Gaussian ensembles (Ge–Li–Tang–Zhou, Question 4.1)"
+    },
+    "zh": {
+      "contribution": "冻结命题将标量商具体化为独立、中心、Frobenius 各向同性且同正尺度的高斯模型，给出 GOE、GUE 和四元数 GSE 三种原始范数下的精确期望，并给出同一 GSE 样本经标准复表示后按通常复 Frobenius 范数计算的期望。",
+      "credit": "Jianquan Ge、Fagui Li、Zizhou Tang 与 Yi Zhou 在 arXiv:2402.01085v1 第 15 页问题 4.1 的首个问句和显示公式提出标量商问题。第 2 页和第 11 页提供范数与标准复表示约定，固定 TrureTuring 声明确立所选高斯模型的等式。",
+      "motivation": "论文问题 4.1 询问以矩阵组总 Frobenius 能量的平方归一化的交换子能量。这个商的高斯期望可刻画归一化后的平均能量随矩阵阶数、样本数和系综的变化。",
+      "statement": "对下述独立高斯样本，定义 DDVV 商\n$$\nQ(B_1,\\ldots,B_m)=\\frac{\\sum_{r,s=1}^m\\|[B_r,B_s]\\|_F^2}{\\left(\\sum_{r=1}^m\\|B_r\\|_F^2\\right)^2}.\n$$\n分子对有序对求和，且 $[A,B]=AB-BA$。全零矩阵组的商约定为 $0$。对每个 $\\beta\\in\\{1,2,4\\}$，设 $d_\\beta=n+\\beta\\binom{n}{2}$。对任意矩阵阶数 $n\\ge 1$、样本数 $m\\ge 1$ 和共同尺度 $\\sigma>0$，该商的期望是否满足下式？\n$$\n\\mathbb{E}\\!\\left[Q(B_1,\\ldots,B_m)\\right]=\\frac{\\beta n(m-1)(d_\\beta-1)}{d_\\beta(md_\\beta+2)}.\n$$\n对同一组四元数样本，设 $\\Psi$ 为标准复表示。其 $2n\\times 2n$ 矩阵使用通常的复 Frobenius 范数时，该商的期望是否满足下式？\n$$\n\\mathbb{E}\\!\\left[Q(\\Psi(B_1),\\ldots,\\Psi(B_m))\\right]=\\frac{2n(m-1)(d_4-1)}{d_4(md_4+2)}.\n$$",
+      "title": "独立高斯系综的 DDVV 商的期望（Ge–Li–Tang–Zhou，问题 4.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-234416-9562-GeLiTangZhouGaussianDDVVQuotient",
+  "review_scope": {
+    "boundary_cases": "A single sample gives zero commutator energy. At matrix order one every self-adjoint sample is a real scalar, and its representation is a scalar multiple of the identity. The factors m−1 and dβ−1 account for these cases. Lean real division gives zero for the all-zero family.",
+    "correspondence": {
+      "conclusion": "The Lean proposition conjoins the three raw identities with β equal to 1, 2 and 4 and the represented GSE identity with d₄ unchanged and numerator coefficient 2n. Each asserts an equality of real expectations.",
+      "correspondence": "The frozen integrals use one joint standard Gaussian, scale its coordinates by σ, assemble matrices and integrate the ordered Frobenius quotient. The represented integral applies the standard complex matrix representation to those same quaternionic samples.",
+      "definitions": "Equation (1.1) on page 2 fixes AB−BA and the raw Frobenius norm. The quotient retains ordered pairs and the squared total energy. Section 3.2 on page 11 identifies the quaternionic complex representation and its squared-norm factor.",
+      "hypotheses": "For every positive natural n and m and positive real σ, the joint coordinates are centered Gaussian with common variance σ² and are independent across all basis and sample indices. Diagonal and strict upper-triangular Frobenius-orthonormal units span the full self-adjoint space.",
+      "reviewer": "site-review-2AzwJqgmt_Qf4FadfE4dD-S-9bGJ36zooQDIi7Stlfc",
+      "scope": "The survey supplies the quotient question and matrix conventions. The archive specifies the sampling model, totalization and closed forms. The separately phrased matrix-valued expectation in Question 4.1 and scalar statistics for other laws are distinct questions.",
+      "source_statement": "Question 4.1 on page 15 of arXiv:2402.01085v1 first asks about the displayed quotient. The registered question fixes its expectation under an independent equal-scale Gaussian law."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite matrices, Frobenius norms, orthonormal scalar bases, quaternions and standard Gaussian integration. TrureTuring is the separately pinned source of the four matching proof declarations.",
+    "domains": "The matrix entries are real, complex or quaternionic with the standard involution. Coordinate indices are Fin m times one real coordinate per diagonal and β per strict upper position. The represented matrix indices are Fin 2 × Fin n over ℂ.",
+    "nonvacuity": "Positive n and m give dβ ≥ n ≥ 1 and a nonempty coordinate space. Any σ > 0 gives a nondegenerate Gaussian there. For n=m=2 and σ=1 the hypothesis is inhabited and the closed forms have a positive numerator and denominator.",
+    "preparer": "site-publication-415bdc421ea3756a1e56b4d308931c2adee27bc5",
+    "reviewer": "site-review-2AzwJqgmt_Qf4FadfE4dD-S-9bGJ36zooQDIi7Stlfc",
+    "source_sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148",
+    "target_digest": "b501dfe9755c651b7fb8a7235df836d06e4ed6de015351bad804f402e3788b78"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianquan Ge",
+      "Fagui Li",
+      "Zizhou Tang",
+      "Yi Zhou"
+    ],
+    "locator": "§4.1, Question 4.1, p. 15, first sentence and displayed quotient. The sampling law here specializes that question to independent equal-scale Gaussian ensembles.",
+    "path": "README.md",
+    "prior_credit": "Ge, Li, Tang and Zhou pose the quotient question in §4.1 of their survey. They give the commutator and Frobenius conventions in §1 and the quaternionic complex representation in §3.2.",
+    "revision": "415bdc421ea3756a1e56b4d308931c2adee27bc5",
+    "sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148"
+  },
+  "source_digest": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148",
+  "sources": {
+    "README.md": {
+      "sha256": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MeasureTheory ProbabilityTheory WithLp\nopen scoped Matrix.Norms.Frobenius Quaternion\n\nprivate abbrev DDVVUpperPair (α : Type*) [LinearOrder α] := {p : α × α // p.1 < p.2}\n\nprivate abbrev DDVVCoordinate (α κ : Type*) [LinearOrder α] := α ⊕ (DDVVUpperPair α × κ)\n\nprivate noncomputable def ddvvOffDiagonalUnit {α A : Type*} [DecidableEq α]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (i j : α) (q : A) : Matrix α α A :=\n  (Real.sqrt 2)⁻¹ • (Matrix.single i j q + Matrix.single j i (star q))\n\nprivate noncomputable def ddvvCoordinateUnit {α κ A : Type*} [LinearOrder α]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (q : κ → A) : DDVVCoordinate α κ → Matrix α α A\n  | .inl i => Matrix.single i i 1\n  | .inr (e, k) => ddvvOffDiagonalUnit e.val.1 e.val.2 (q k)\n\n/-- One self-adjoint matrix from the joint orthonormal coordinates of the sample. -/\nprivate noncomputable def ddvvGaussianSample {α ρ κ A : Type*}\n    [Fintype α] [LinearOrder α] [Fintype κ]\n    [NormedDivisionRing A] [NormedAlgebra ℝ A] [StarRing A]\n    (q : κ → A) (z : EuclideanSpace ℝ (ρ × DDVVCoordinate α κ)) (r : ρ) :\n    Matrix α α A :=\n  ∑ a, z (r, a) • ddvvCoordinateUnit q a\n\n/-- The sum is over ordered pairs. Lean's division convention gives zero at the zero family. -/\nprivate noncomputable def ddvvGaussianQuotient {α ρ A : Type*}\n    [Fintype α] [Fintype ρ] [NormedDivisionRing A] (B : ρ → Matrix α α A) : ℝ :=\n  (∑ r, ∑ s, ‖B r * B s - B s * B r‖^2) / (∑ r, ‖B r‖^2)^2\n\nprivate noncomputable def ddvvRealBasis : OrthonormalBasis (Fin 1) ℝ ℝ :=\n  OrthonormalBasis.ofRepr ((OrthonormalBasis.singleton (Fin 1) ℝ).repr)\n\nprivate noncomputable def ddvvComplexBasis : OrthonormalBasis (Fin 2) ℝ ℂ :=\n  OrthonormalBasis.ofRepr Complex.orthonormalBasisOneI.repr\n\nprivate noncomputable def ddvvQuaternionBasis : OrthonormalBasis (Fin 4) ℝ ℍ[ℝ] :=\n  OrthonormalBasis.ofRepr Quaternion.linearIsometryEquivTuple\n\nprivate def ddvvScalarBlock (q : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩;\n     ⟨-q.imJ, q.imK⟩, ⟨q.re, -q.imI⟩]\n\nprivate def ddvvComplexRepresentation {α : Type*} (M : Matrix α α ℍ[ℝ]) :\n    Matrix (Fin 2 × α) (Fin 2 × α) ℂ :=\n  Matrix.of (fun i j => ddvvScalarBlock (M i.2 j.2) i.1 j.1)\n\n/-- The DDVV quotient expectation for GOE, GUE and both Frobenius conventions for GSE. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n m : ℕ) [NeZero n] [NeZero m] (σ : ℝ), 0 < σ →\n    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 1)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvRealBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + n.choose 2\n       (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2)))) ∧\n    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 2)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvComplexBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + 2 * n.choose 2\n       2 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2)))) ∧\n    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 4)),\n        ddvvGaussianQuotient (ddvvGaussianSample ddvvQuaternionBasis (σ • z)) ∂(stdGaussian _)) =\n      (let d : ℝ := n + 4 * n.choose 2\n       4 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2)))) ∧\n    ((∫ z : EuclideanSpace ℝ (Fin m × DDVVCoordinate (Fin n) (Fin 4)),\n        ddvvGaussianQuotient (fun r =>\n          ddvvComplexRepresentation (ddvvGaussianSample ddvvQuaternionBasis (σ • z) r))\n          ∂(stdGaussian _)) =\n      (let d : ℝ := n + 4 * n.choose 2\n       2 * (n : ℝ) * (m - 1) * (d - 1) / (d * (m * d + 2))))\n",
+    "state": "preparing",
+    "target_digest": "b501dfe9755c651b7fb8a7235df836d06e4ed6de015351bad804f402e3788b78"
+  },
+  "target_id": "proposition"
+}

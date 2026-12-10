@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Real division by zero realizes the stated all-zero convention. A self-pair contributes zero to the ordered sum.",
+      "clause": "ordered-frobenius-quotient",
+      "conclusion": "The quotient divides the ordered commutator energy by the square of the sum of squared Frobenius norms.",
+      "definitions": "The two finite sums range independently over Fin m. Each summand is the Frobenius norm squared of Br Bs − Bs Br.",
+      "dependencies": "Mathlib supplies matrix operations, the scoped Frobenius norm and total division on the real numbers.",
+      "hypotheses": "The ambient Frobenius instance gives the ordinary squared norm formed by summing squared entry norms.",
+      "nonvacuity": "A nonzero sample makes the total Frobenius energy positive. The quotient is a defined real value for every sample.",
+      "quantifiers": "The quotient acts on every realized sample family of size m for each of the three scalar algebras.",
+      "scope_and_credit": "Question 4.1 on page 15 displays the quotient and Section 1 states its matrix conventions. The Gaussian specialization fixes the zero-family value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the strict upper index set is empty and its diagonal contributes one real coordinate in all three ensembles.",
+      "clause": "self-adjoint-gaussian-samples",
+      "conclusion": "The coordinate sum assembles independent self-adjoint matrices with the Frobenius-isotropic centered Gaussian law from the frozen assumptions.",
+      "definitions": "The diagonal basis units have real coefficient. Each strict upper position pairs a scalar unit with its conjugate transpose entry, scaled by 1/√2.",
+      "dependencies": "The scalar basis constructions and standard Euclidean Gaussian law are supplied by Mathlib. The same coordinate design appears in the fixed GaussianDDVV declarations.",
+      "hypotheses": "Coordinates of the joint standard Gaussian are independent. The single common multiplier σ gives variance σ² in each orthonormal coordinate.",
+      "nonvacuity": "Positive n supplies diagonal coordinates in every ensemble. Positive σ makes their Gaussian variances strictly positive.",
+      "quantifiers": "Each sample index has one full set of self-adjoint real coordinates, for each choice of β in the target.",
+      "scope_and_credit": "The law of the samples is the archive’s independent equal-scale Gaussian model for the first question in Ge, Li, Tang and Zhou’s Question 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both n=1 and m=1 satisfy the Lean domain. The hypotheses give dβ>0 and mdβ+2>0 in each identity.",
+      "clause": "positive-ensemble-parameters",
+      "conclusion": "The positive-parameter binder governs all four conjuncts, with β concretely instantiated as 1, 2 and 4.",
+      "definitions": "The real dimension dβ counts n diagonal coordinates and β times n choose 2 upper-pair coordinates.",
+      "dependencies": "The domain uses Mathlib natural numbers, Fin, NeZero and real inequalities. The formulas use natural binomial coefficients cast to ℝ.",
+      "hypotheses": "The common positive scale applies to the entire product Euclidean space, so every sample and coordinate shares the same variance.",
+      "nonvacuity": "For example n=2, m=2 and σ=1 instantiate the domain for all three scalar choices and the represented law.",
+      "quantifiers": "Lean universally quantifies over n,m in ℕ with NeZero evidence and over σ in ℝ with premise 0 < σ.",
+      "scope_and_credit": "The survey asks about the scalar statistic. The dimensions and positive-scale domain belong to the Gaussian model registered here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the dimension is one, and at m=1 the sample count factor vanishes. Both yield a zero quotient expectation.",
+      "clause": "goe-expectation",
+      "conclusion": "The GOE integral equals n(m−1)(d₁−1) divided by d₁(md₁+2), with d₁=n+choose(n,2).",
+      "definitions": "The real scalar basis has Fin 1 as index, and the raw norm is the Frobenius norm on real matrices.",
+      "dependencies": "Target uses Mathlib. The fixed GaussianDDVV.goe_expectation has the same parameters and raw β=1 integral and value.",
+      "hypotheses": "Independent centered Gaussian real coordinates with variance σ² assemble the full real symmetric matrix space.",
+      "nonvacuity": "The domain includes n=m=2 and σ=1, where the raw GOE expression is positive.",
+      "quantifiers": "The GOE equality holds for every positive n and m and every positive real σ, with β=1.",
+      "scope_and_credit": "Ge, Li, Tang and Zhou pose the scalar quotient question. TrureTuring supplies the exact GOE evaluation for the specified Gaussian law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 a Hermitian entry is real and commutes. At m=1 the only pair is a self-pair.",
+      "clause": "gue-expectation",
+      "conclusion": "The GUE integral equals 2n(m−1)(d₂−1) divided by d₂(md₂+2), with d₂=n+2 choose(n,2).",
+      "definitions": "The complex scalar units are the real-orthonormal basis 1 and i. The Frobenius norm is computed on complex entries.",
+      "dependencies": "Target uses Mathlib. The fixed GaussianDDVV.gue_expectation has the same parameters and raw β=2 integral and value.",
+      "hypotheses": "Each Hermitian sample uses n real diagonal coordinates and two real coordinates per strict upper position, all at variance σ².",
+      "nonvacuity": "With n=m=2 and σ=1 the full Hermitian Gaussian law is nondegenerate and the formula is positive.",
+      "quantifiers": "The GUE equality holds for every positive n and m and every positive real σ, with β=2.",
+      "scope_and_credit": "The survey gives the quotient and Frobenius convention. The registered Gaussian GUE answer is credited to the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-adjoint quaternion of order one is real, so the commutator vanishes. The m=1 case also has zero commutator energy.",
+      "clause": "gse-quaternionic-expectation",
+      "conclusion": "The quaternionic integral equals 4n(m−1)(d₄−1) divided by d₄(md₄+2), with d₄=n+4 choose(n,2).",
+      "definitions": "The real quaternion basis has four units. The raw Frobenius norm sums squared quaternion entry norms.",
+      "dependencies": "Target uses Mathlib. The fixed GaussianDDVV.gse_expectation gives this integral and value under the raw quaternionic norm.",
+      "hypotheses": "The sample is quaternionic self-adjoint with a real diagonal and four real Gaussian coordinates per strict upper position.",
+      "nonvacuity": "For n=m=2 and σ=1 there are six real coordinates per sample, and the raw GSE expression is positive.",
+      "quantifiers": "The raw GSE equality holds for every positive n and m and every positive real σ, with β=4.",
+      "scope_and_credit": "The supplement to the survey’s question uses the quaternionic norm for this GSE formula. TrureTuring supplies the fixed evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The representation sends zero to zero and a real quaternionic scalar matrix to the corresponding real complex scalar matrix.",
+      "clause": "gse-complex-representation",
+      "conclusion": "The target constructs the specified block matrix by indexing complex blocks first in Fin 2 × Fin n.",
+      "definitions": "For q=x+yi+zj+wk, the lower row is −z+wi and x−yi. This is the row −conj(Y), conj(X) of the displayed block.",
+      "dependencies": "Mathlib supplies the quaternion coordinates and complex matrix constructors. The pinned complex representation module gives matching scalarBlock and complexRepresentation definitions.",
+      "hypotheses": "The 2n by 2n matrix has complex entries and uses the ordinary complex Frobenius norm.",
+      "nonvacuity": "The representation is defined for any quaternionic input. The diagonal unit maps to a nonzero block with two unit diagonal entries.",
+      "quantifiers": "The representation applies to each quaternionic matrix in the same finite sample family and preserves its sample index.",
+      "scope_and_credit": "The survey’s page 11 introduces Ψ, states its squared-norm factor and its preservation of commutators. TrureTuring provides the explicit coordinate definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-factor convention covers the all-zero family. If n=1 or m=1 the numerator vanishes in both GSE identities.",
+      "clause": "gse-complex-expectation",
+      "conclusion": "The final right side has coefficient 2n with d₄ and denominator d₄(md₄+2). The pinned norm conversion gives half the raw quotient since the squared norms double.",
+      "definitions": "The integrand is the ordered quotient of the represented samples. The denominator uses the same d₄ as the raw GSE expression.",
+      "dependencies": "The fixed GaussianDDVVComplexRepresentation.gse_complex_expectation gives the represented integral, with quotient_half recording the pointwise conversion.",
+      "hypotheses": "The standard complex representation is applied after sampling. The norm in this identity is the ordinary complex Frobenius norm.",
+      "nonvacuity": "The same n=m=2, σ=1 law is admissible and the represented expression is positive and half the raw value.",
+      "quantifiers": "The last identity uses the same universally quantified positive n,m and σ and the same underlying GSE law.",
+      "scope_and_credit": "Page 11 supplies the representation and its norm scaling. The represented Gaussian mean is the corresponding fixed TrureTuring result for the page 15 quotient.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f93cdef72b0739a65cfbe3b3e5f7ed8408aba370be42a5832cff3f39df797d6e",
+  "repository": "lean4human/L4H-20261209-234416-9562-GeLiTangZhouGaussianDDVVQuotient",
+  "reviewer_operation": "site-review-2AzwJqgmt_Qf4FadfE4dD-S-9bGJ36zooQDIi7Stlfc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the complete frozen Gaussian specialization of the scalar quotient in the first question and display of Question 4.1. The eight clauses account for its ordered Frobenius quotient, the zero-family convention, the full independent Gaussian sampling model, the positive parameter domain, all three raw expectation identities, the standard complex representation and its GSE expectation. The second sentence of Question 4.1 separately asks for matrix-valued commutator expectations. The survey supplies the statistic and conventions, and the fixed TrureTuring declarations supply the exact Gaussian evaluations.",
+  "source_digest": "0a043a78f8c6bf499d6624e31f768be6b9645598a58857164ac6b59619597148",
+  "target_id": "proposition"
+}
